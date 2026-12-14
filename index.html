@@ -14,9 +14,19 @@ footer{bottom:calc(5vh + env(safe-area-inset-bottom))}#modes{display:flex;gap:4p
 #hint{bottom:16%}canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}canvas:active{cursor:grabbing}
 @media(max-width:640px){button{padding:0 12px;font-size:14px}#label{top:16%}#hint{bottom:19%;font-size:14px}footer{bottom:calc(6vh + env(safe-area-inset-bottom))}}
 @media(max-height:510px){#label{top:4%}#label span{display:none}#hint{bottom:3%}footer{pointer-events:none}button{pointer-events:auto}}
+#label{display:flex;justify-content:center;gap:5px;pointer-events:auto;width:max-content;left:50%;transform:translateX(-50%);padding:5px;background:#ffffff6b;border-radius:40px;top:13%}
+#label button{font-size:14px;letter-spacing:.02em;height:42px;padding:0 15px;background:none;box-shadow:none;gap:7px}
+#label b{width:16px;height:16px;border-radius:100%;background:radial-gradient(circle at 30% 25%,#ffe9da,#ff8589 55%,#ad173a)}
+#p1 b{background:radial-gradient(circle at 30% 25%,#fff5ce,#ffa32e 55%,#c14603)}
+#p2 b{background:radial-gradient(circle at 30% 25%,#ffcfbb,#da3445 55%,#820d2b)}
+#label .selected{background:white;color:#352a25;box-shadow:0 2px 8px #6034191c;font-weight:600}
+#hint{bottom:14%}
+@media(max-width:650px){#label{top:max(15%,calc(65px + 4vh + env(safe-area-inset-top)));gap:0}#label button{padding:0 2.7vw;font-size:3.55vw}#hint{bottom:max(17%,calc(6vh + 60px + env(safe-area-inset-bottom)))}}
+@media(max-height:660px){header{top:2%}#label{top:11%}footer{bottom:2%}#hint{bottom:12%}}
+@media(max-height:510px) and (orientation:landscape){strong{display:none}header{left:auto}#label{top:1%}#label button{height:30px;font-size:13px}#hint{display:none}}
 </style>
 <main><header><strong><svg viewBox="0 0 32 32"><g transform="rotate(-32 16 16)"><ellipse cx="16" cy="16" rx="14" ry="10"/><ellipse cx="16" cy="16" rx="9" ry="13"/><ellipse cx="16" cy="16" rx="4" ry="15"/></g></svg>Sensory Lab</strong><button id="sound" aria-label="开关声音"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/><path id="mute" d="M3 3l18 18" opacity="0"/></svg></button></header>
-<canvas id="canvas"></canvas><div id="label"><h1>草莓雪绒</h1><span>脆蜡薄壳 · 珍珠岩软馅</span></div>
+<canvas id="canvas"></canvas><div id="label"><button id="p0"><b></b>白莓爆浆</button><button id="p1"><b></b>冰橙脆裂</button><button id="p2"><b></b>莓乳拉丝</button></div>
 <div id="hint">轻按试脆，长按或双指夹紧捏破</div>
 <footer><div id="modes"><button id="press" class="active">揉捏</button><button id="roll">翻转</button></div><button id="reset"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>再来一颗</button></footer></main>
-<script src="three.js"></script><script src="data.js"></script><script src="main.js"></script></html>
+<script src="three.js"></script><script src="data.js"></script><script src="textures.js"></script><script src="squeeze.js"></script></html>
