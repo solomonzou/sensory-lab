@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>脆皮捏捏 · Sensory Lab</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>脆皮捏捏 · Sensory Lab 4</title>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
 body{margin:0;overflow:hidden;background:#efeae3;color:#342e2a;font-family:Arial,"PingFang SC",sans-serif}
@@ -24,9 +24,13 @@ footer{bottom:calc(5vh + env(safe-area-inset-bottom))}#modes{display:flex;gap:4p
 @media(max-width:650px){#label{top:max(15%,calc(65px + 4vh + env(safe-area-inset-top)));gap:0}#label button{padding:0 2.7vw;font-size:3.55vw}#hint{bottom:max(17%,calc(6vh + 60px + env(safe-area-inset-bottom)))}}
 @media(max-height:660px){header{top:2%}#label{top:11%}footer{bottom:2%}#hint{bottom:12%}}
 @media(max-height:510px) and (orientation:landscape){strong{display:none}header{left:auto}#label{top:1%}#label button{height:30px;font-size:13px}#hint{display:none}}
-</style>
-<main><header><strong><svg viewBox="0 0 32 32"><g transform="rotate(-32 16 16)"><ellipse cx="16" cy="16" rx="14" ry="10"/><ellipse cx="16" cy="16" rx="9" ry="13"/><ellipse cx="16" cy="16" rx="4" ry="15"/></g></svg>Sensory Lab</strong><button id="sound" aria-label="开关声音"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/><path id="mute" d="M3 3l18 18" opacity="0"/></svg></button></header>
+small{font:500 11px Arial;align-self:flex-start;margin-top:4px;letter-spacing:1px;color:#88786b}#p2 b{background:radial-gradient(circle at 30% 25%,#f6e5ff,#ae92d0 55%,#765490)}</style>
+<main><header><strong><svg viewBox="0 0 32 32"><g transform="rotate(-32 16 16)"><ellipse cx="16" cy="16" rx="14" ry="10"/><ellipse cx="16" cy="16" rx="9" ry="13"/><ellipse cx="16" cy="16" rx="4" ry="15"/></g></svg>Sensory Lab<small>04</small></strong><button id="sound" aria-label="开关声音"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/><path id="mute" d="M3 3l18 18" opacity="0"/></svg></button></header>
 <canvas id="canvas"></canvas><div id="label"><button id="p0"><b></b>白莓爆浆</button><button id="p1"><b></b>冰橙脆裂</button><button id="p2"><b></b>莓乳拉丝</button></div>
 <div id="hint">轻按试脆，长按或双指夹紧捏破</div>
 <footer><div id="modes"><button id="press" class="active">揉捏</button><button id="roll">翻转</button></div><button id="reset"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>再来一颗</button></footer></main>
-<script src="three.js"></script><script src="data.js"></script><script src="textures.js"></script><script src="squeeze.js"></script></html>
+<script src="three.js"></script><script src="data.js"></script><script>
+const useGL=!!document.getElementById('canvas').getContext('webgl2',{alpha:true,premultipliedAlpha:false,antialias:true,powerPreference:'high-performance'});
+if(!useGL) document.querySelector('small').textContent='兼容版';
+for(let file of (useGL?['foley.js','wax.js']:['textures.js','squeeze.js']))document.write('<script src="'+file+'?r=4"><\/script>');
+</script></html>
