@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>脆皮捏捏 · Sensory Lab</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+body{margin:0;overflow:hidden;background:#efeae3;color:#342e2a;font-family:Arial,"PingFang SC",sans-serif}
+main{position:fixed;inset:0;overflow:clip;background:linear-gradient(125deg,#cecac35c,transparent 18%,#ffffff52 27%,transparent 32%,transparent 70%,#c6bab04a 95%),radial-gradient(ellipse at 38% 25%,#fffcf7,#ede7de 79%)}
+header,footer{position:absolute;display:flex;justify-content:space-between;align-items:center;left:5vw;right:5vw;z-index:3}
+header{top:calc(4vh + env(safe-area-inset-top))}strong{font-size:clamp(19px,2vw,29px);letter-spacing:-1px;display:flex;align-items:center;gap:9px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}strong svg{width:35px;height:35px}
+button{border:none;color:inherit;font:inherit;border-radius:32px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#ffffffa8;cursor:pointer;padding:0 19px;height:48px;font-size:15px;box-shadow:0 2px 8px #53290906}
+button:active{transform:scale(.96)}button.active,#reset{background:#342e2a;color:white}header button{padding:0;width:46px;height:46px}
+footer{bottom:calc(5vh + env(safe-area-inset-bottom))}#modes{display:flex;gap:4px;padding:4px;border-radius:35px;background:#ffffff89}#modes button{height:40px;background:none;box-shadow:none}#modes .active{background:white;box-shadow:0 1px 8px #45280419;color:#342e2a}
+#hint,#label{position:absolute;text-align:center;width:100%;pointer-events:none;color:#74685f;font-size:15px;letter-spacing:.03em}
+#label{top:12%;font-size:14px}h1{font-size:clamp(25px,3.4vh,36px);margin:0 0 7px;color:#382c27;letter-spacing:.06em}
+#hint{bottom:16%}canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}canvas:active{cursor:grabbing}
+@media(max-width:640px){button{padding:0 12px;font-size:14px}#label{top:16%}#hint{bottom:19%;font-size:14px}footer{bottom:calc(6vh + env(safe-area-inset-bottom))}}
+@media(max-height:510px){#label{top:4%}#label span{display:none}#hint{bottom:3%}footer{pointer-events:none}button{pointer-events:auto}}
+</style>
+<main><header><strong><svg viewBox="0 0 32 32"><g transform="rotate(-32 16 16)"><ellipse cx="16" cy="16" rx="14" ry="10"/><ellipse cx="16" cy="16" rx="9" ry="13"/><ellipse cx="16" cy="16" rx="4" ry="15"/></g></svg>Sensory Lab</strong><button id="sound" aria-label="开关声音"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/><path id="mute" d="M3 3l18 18" opacity="0"/></svg></button></header>
+<canvas id="canvas"></canvas><div id="label"><h1>草莓雪绒</h1><span>脆蜡薄壳 · 珍珠岩软馅</span></div>
+<div id="hint">轻按试脆，长按或双指夹紧捏破</div>
+<footer><div id="modes"><button id="press" class="active">揉捏</button><button id="roll">翻转</button></div><button id="reset"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>再来一颗</button></footer></main>
+<script src="three.js"></script><script src="data.js"></script><script src="main.js"></script></html>
